@@ -1,0 +1,142 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+"logo": {
+    "type": "auto",        // Logo type: auto, builtin, small, file, etc.
+    "source": "cachy",      // Built-in logo name or file path
+    "width": 30,           // Width in characters
+    "height": 1,          // Height in characters
+    "padding": {
+        "top": 1,          // Top padding
+        "left": 1,         // Left padding
+        "right": 1         // Right padding
+    },
+    "color": {             // Override logo colors
+        "1": "green",
+        "2": "magenta"
+    }
+},
+    "modules": [
+        {
+            "type": "title",
+            "color": {
+                "user": "magenta", // Change 'user' to your desired color (e.g., "cyan", "#FF0000", "38;2;255;0;0")
+                "at": "white",
+                "host": "green"
+            }
+        },
+        "break",
+        {
+            "type": "os",
+            "key": "{#green}{icon}  \u001b[s{sysname}\u001b[u\u001b[10C"
+        },
+        {
+            "type": "datetime",
+            "key": "{#green}{icon}  Fetched   ",
+            "format": "{year}-{month-pretty}-{day-pretty} {hour-pretty}:{minute-pretty}:{second-pretty} {timezone-name}"
+        },
+        {
+            "type": "locale",
+            "key": "{#green}{icon}  Locale    "
+        },
+        "break",
+        {
+            "type": "memory",
+            "key": "{#magenta}{icon}  RAM       {#keys}"
+        },
+        {
+            "type": "swap",
+            "key": "{#magenta}{icon}  SWAP      {#keys}"
+        },
+        {
+            "type": "cpu",
+            "key": "{#magenta}{icon}  CPU       {#keys}",
+            "showPeCoreCount": true
+        },
+        {
+            "type": "gpu",
+            "key": "{#magenta}{icon}  GPU       {#keys}",
+            "gpuType": "discrete"
+        },
+        {
+            "type": "disk",
+            "key": "{#magenta}{icon}  Disk      {#keys}",
+            "format": "{size-used} \/ {size-total} ({size-percentage}) - {filesystem}"
+        },
+        "break",
+        {
+            "type": "de",
+            "key": "{#green}{icon}  Desktop   {#keys}"
+        },
+        {
+            "type": "wm",
+            "key": "{#green}{icon}  Session   {#keys}"
+        },
+        {
+            "type": "display",
+            "key": "{#green}{icon}  Display   {#keys}",
+            "compactType": "original-with-refresh-rate"
+        },
+        {
+            "type": "localip",
+            "key": "{#green}{icon}  Local IP  {#keys}",
+            "showIpv4": true,
+            "showIpv6": false
+        },
+        "break",
+        {
+            "type": "shell",
+            "key": "{#magenta}{icon}  Shell     {#keys}"
+        },
+        {
+            "type": "terminal",
+            "key": "{#magenta}{icon}  Terminal  {#keys}"
+        },
+        {
+            "type": "terminaltheme",
+            "key": "{#magenta}{icon}  Colors    {#keys}"
+        },
+        {
+            "type": "packages",
+            "key": "{#magenta}{icon}  Packages  {#keys}"
+        },
+        {
+            "type": "version",
+            "key": "{#magenta}{icon}  Fastfetch {#keys}",
+            "format": "v{version}"
+        },
+        "break",
+        {
+            "type": "command",
+            "keyIcon": "󰎙",
+            "key": "{#green}{icon}  NodeJS    {#keys}",
+            "text": "node --version",
+            "format": "node {~1}"
+        },
+        {
+            "type": "command",
+            "keyIcon": "󰌠",
+            "key": "{#green}{icon}  Python    {#keys}",
+            "text": "python --version",
+            "format": "python {~7}"
+        },
+        {
+            "type": "command",
+            "keyIcon": "󰊢",
+            "key": "{#green}{icon}  Git       {#keys}",
+            "text": "git version",
+            "format": "git {~12}"
+        },
+        "break",
+        {
+            "type": "uptime",
+            "key": "{#magenta}{icon}  Uptime    {#keys}"
+        },
+        {
+            "type": "disk",
+            "keyIcon": "󰃭",
+            "key": "{#magenta}{icon}  OS Age    {#keys}",
+            "folders": "/",
+            "format": "{create-time:10} [{days} days]"
+        }
+    ]
+}
